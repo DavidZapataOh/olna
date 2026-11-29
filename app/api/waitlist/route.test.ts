@@ -51,6 +51,38 @@ describe('POST /api/waitlist', () => {
     expect(await db.select().from(waitlistLeads)).toHaveLength(0);
   });
 
+  it('rejects an oversized email with 422', async () => {
+    const res = await post({ email: `${'a'.repeat(250)}@example.com`, source: 'hero' });
+
+    expect(res.status).toBe(422);
+    expect(await db.select().from(waitlistLeads)).toHaveLength(0);
+  });
+
+  it('stores the lead with truncated attribution when a campaign value is oversized', async () => {
+    const res = await post({
+      email: 'laura@example.com',
+      source: 'hero',
+      utm: { source: 's'.repeat(500), medium: 'social' },
+      referrer: `https://example.com/${'r'.repeat(5000)}`,
+      landingPath: `/${'p'.repeat(1000)}`,
+    });
+
+    expect(res.status).toBe(200);
+    const [stored] = await db.select().from(waitlistLeads);
+    expect(stored.utmSource).toBe('s'.repeat(200));
+    expect(stored.utmMedium).toBe('social');
+    expect(stored.referrerHost).toBe('example.com');
+    expect(stored.landingPath).toHaveLength(500);
+  });
+
+  it('stores the lead without attribution when the attribution is malformed', async () => {
+    const res = await post({ email: 'laura@example.com', source: 'hero', utm: 'instagram', referrer: 42 });
+
+    expect(res.status).toBe(200);
+    const [stored] = await db.select().from(waitlistLeads);
+    expect(stored).toMatchObject({ email: 'laura@example.com', utmSource: null, referrerHost: null });
+  });
+
   it('rejects a body that is not JSON with 400', async () => {
     const res = await post('{');
 

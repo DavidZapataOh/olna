@@ -4,7 +4,9 @@ import { testDatabaseUrl } from './db/test-database';
 process.loadEnvFile('.env.local');
 process.env.DATABASE_URL = testDatabaseUrl(process.env.DATABASE_URL!);
 
-const baseURL = 'http://localhost:3210';
+// Its own port and never a reused server: a dev server on 3210 talks to the real database.
+const port = 3211;
+const baseURL = `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: './e2e',
@@ -23,9 +25,9 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run build && npm run start',
+    command: `npm run build && npx next start -p ${port}`,
     url: baseURL,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: false,
     timeout: 180_000,
   },
 });

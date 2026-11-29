@@ -9,3 +9,10 @@ out
 .impeccable/
 *.tsbuildinfo
 .DS_Store
+
+# Overdrive run state
+.overdrive/
+
+# Playwright
+test-results/
+playwright-report/

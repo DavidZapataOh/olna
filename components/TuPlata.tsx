@@ -98,7 +98,7 @@ export function TuPlata() {
               <p>
                 Estamos cerrando el acuerdo con una entidad vigilada por la Superintendencia Financiera de Colombia. Aquí pondremos su nombre cuando esté firmado.
               </p>
-              <p className="panel__note">Empresa: [razón social] · NIT [—] · [ciudad] · hola@olna.co</p>
+              <p className="panel__note">Contacto: hola@olna.co</p>
             </div>
           </div>
 

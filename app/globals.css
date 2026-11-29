@@ -405,13 +405,11 @@ button {
 .wl[data-state='invalid'] .wl__pill {
   box-shadow: 0 0 0 3px var(--arena);
 }
-.wl[data-state='done'] .wl__pill,
-.wl[data-state='dup'] .wl__pill {
+.wl[data-state='done'] .wl__pill {
   background: var(--salvia-ui);
   box-shadow: none;
 }
-.wl[data-state='done'] .wl__input,
-.wl[data-state='dup'] .wl__input {
+.wl[data-state='done'] .wl__input {
   color: var(--crema);
 }
 .wl__msg {

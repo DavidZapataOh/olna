@@ -44,7 +44,7 @@ export function Cierre() {
           <p className="foot__legal">
             Olna todavía no presta servicios de inversión ni recibe dinero. Esta página describe un producto en construcción; sus condiciones pueden cambiar y quedarán en los términos que aceptes. Invertir tiene riesgo: el valor de tu inversión puede subir o bajar y puedes recibir menos de lo que pusiste. Lo que pasó antes no garantiza lo que viene. Nada en esta página es una recomendación personal de inversión. Las imágenes de personas son ilustrativas y no muestran clientes. S&amp;P 500 es una marca de sus respectivos dueños; Olna no está afiliada a ellos.
           </p>
-          <p className="foot__data">[razón social] · NIT [—] · [dirección] · hola@olna.co</p>
+          <p className="foot__data">Olna · hola@olna.co</p>
         </div>
       </footer>
     </>

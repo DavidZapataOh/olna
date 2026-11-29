@@ -12,3 +12,7 @@ out
 
 # Overdrive run state
 .overdrive/
+
+# Playwright
+test-results/
+playwright-report/

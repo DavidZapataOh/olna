@@ -1,4 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
+import { testDatabaseUrl } from './db/test-database';
+
+process.loadEnvFile('.env.local');
+process.env.DATABASE_URL = testDatabaseUrl(process.env.DATABASE_URL!);
 
 const baseURL = 'http://localhost:3210';
 
